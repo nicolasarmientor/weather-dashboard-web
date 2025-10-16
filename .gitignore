@@ -1,0 +1,84 @@
+# --- .NET build outputs ---
+bin/
+obj/
+out/
+debug/
+release/
+
+# --- Visual Studio / VS Code settings ---
+.vscode/
+.vs/
+.idea/
+
+# --- User-specific files ---
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# --- OS-generated files ---
+.DS_Store
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# --- Logs and temporary files ---
+*.log
+*.tlog
+*.tmp
+*.temp
+*.pid
+
+# --- NuGet Packages ---
+*.nupkg
+*.snupkg
+packages/
+.nuget/
+project.lock.json
+project.fragment.lock.json
+
+# --- Build results ---
+artifacts/
+TestResults/
+*.dll
+*.exe
+*.pdb
+
+# --- ASP.NET-specific ---
+wwwroot/lib/
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# --- Secrets & Environment Variables ---
+.env
+.env.local
+.env.*.local
+secrets.json
+appsettings.Development.json
+Properties/launchSettings.json
+
+
+# --- JetBrains Rider IDE ---
+.idea/
+*.sln.iml
+
+# --- Publish output ---
+publish/
+dist/
+
+# --- Coverage / testing ---
+coverage/
+*.coverage
+*.coveragexml
+*.testresults.xml
+
+# --- Temporary lock files ---
+*.lock.json
+
+# Dev containers / Codespaces
+.devcontainer/
+.vscode/settings.json
+.vscode/tasks.json
+.vscode/launch.json
+

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <title>Weather Dashboard</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background: #0b0d10;
+      color: white;
+      padding: 20px;
+      max-width: 500px;
+      margin: auto;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: #e6edf3;
+    }
+
+    input {
+      padding: 10px;
+      border-radius: 6px;
+      border: none;
+      background-color: #1a1f24;
+      color: white;
+    }
+
+    input::placeholder {
+      color: #888;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    button {
+      padding: 10px 20px;
+      border-radius: 6px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    #getWeatherBtn {
+      background-color: #4f46e5;
+      color: white;
+    }
+
+    #getWeatherBtn:hover {
+      background-color: #6366f1;
+    }
+
+    #clearBtn {
+      background-color: #6b7280;
+      color: white;
+    }
+
+    #clearBtn:hover {
+      background-color: #9ca3af;
+    }
+
+    pre {
+      background: #1a1f24;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 20px;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <h1>🌤 Weather Dashboard</h1>
+
+  <div class="form-group">
+    <label for="city">City</label>
+    <input id="city" placeholder="e.g. Miami">
+  </div>
+
+  <div class="form-group">
+    <label for="state">State</label>
+    <input id="state" placeholder="e.g. FL">
+  </div>
+
+  <div class="form-group">
+    <label for="country">Country</label>
+    <input id="country" placeholder="e.g. US">
+  </div>
+
+  <div class="button-group">
+    <button id="getWeatherBtn" onclick="getWeather()">Search</button>
+    <button id="clearBtn" onclick="clearFields()">Clear</button>
+  </div>
+
+  <pre id="output"></pre>
+
+  <script>
+    async function getWeather() {
+      const city = document.getElementById('city').value.trim();
+      const state = document.getElementById('state').value.trim();
+      const country = document.getElementById('country').value.trim();
+
+      const output = document.getElementById('output');
+      output.textContent = "⏳ Fetching weather data...";
+
+      if (!city) {
+        output.textContent = "⚠️ Please enter a city.";
+        return;
+      }
+
+      try {
+        const res = await fetch(`/api/weather?city=${city}&state=${state}&country=${country}`);
+        const data = await res.json();
+
+        if (data.error) {
+          output.textContent = "❌ " + data.error;
+        } else {
+          output.textContent = `
+📍 ${data.city}, ${data.country}
+🌡 Temperature: ${data.temp.toFixed(0)}°F
+🤔 Feels Like: ${data.feelsLike.toFixed(0)}°F
+💧 Humidity: ${data.humidity}%
+🌬 Wind Speed: ${data.windSpeed.toFixed(1)} mph
+☁️ Condition: ${data.description}
+          `;
+        }
+      } catch (error) {
+        output.textContent = "⚠️ Error fetching data. Please try again.";
+      }
+    }
+
+    function clearFields() {
+      document.getElementById('city').value = "";
+      document.getElementById('state').value = "";
+      document.getElementById('country').value = "";
+      document.getElementById('output').textContent = "";
+    }
+  </script>
+</body>
+</html>
